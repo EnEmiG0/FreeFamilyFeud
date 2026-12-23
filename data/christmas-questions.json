@@ -1,0 +1,1133 @@
+{
+  "id": "christmas",
+  "name": "Christmas Questions",
+  "description": "The default 33-question Christmas Family Feud pack.",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Name a shape you might use for a Christmas cookie cutter.",
+      "answers": [
+        {
+          "text": "Star",
+          "points": 18
+        },
+        {
+          "text": "Christmas Tree",
+          "points": 15
+        },
+        {
+          "text": "Santa",
+          "points": 14
+        },
+        {
+          "text": "Stocking",
+          "points": 13
+        },
+        {
+          "text": "Gingerbread Man",
+          "points": 12
+        },
+        {
+          "text": "Snowflake",
+          "points": 11
+        },
+        {
+          "text": "Angel",
+          "points": 10
+        },
+        {
+          "text": "Candy Cane",
+          "points": 7
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "prompt": "Name a way people give back during the holiday season.",
+      "answers": [
+        {
+          "text": "Donate Toys to a Toy Drive",
+          "points": 24
+        },
+        {
+          "text": "Donate to a Food Bank",
+          "points": 23
+        },
+        {
+          "text": "Donate Clothes",
+          "points": 19
+        },
+        {
+          "text": "Give Money to Charity",
+          "points": 17
+        },
+        {
+          "text": "Volunteer",
+          "points": 10
+        },
+        {
+          "text": "Send Care Packages",
+          "points": 5
+        },
+        {
+          "text": "Random Acts of Kindness",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "prompt": "Name something the Grinch stole from Whoville.",
+      "answers": [
+        {
+          "text": "Presents",
+          "points": 29
+        },
+        {
+          "text": "Christmas Trees",
+          "points": 26
+        },
+        {
+          "text": "Decorations",
+          "points": 17
+        },
+        {
+          "text": "Lights",
+          "points": 13
+        },
+        {
+          "text": "Food",
+          "points": 8
+        },
+        {
+          "text": "Logs",
+          "points": 4
+        },
+        {
+          "text": "Stockings",
+          "points": 2
+        },
+        {
+          "text": "Wreaths",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "prompt": "Name something used to make Frosty the Snowman.",
+      "answers": [
+        {
+          "text": "Snow",
+          "points": 25
+        },
+        {
+          "text": "Corncob Pipe",
+          "points": 19
+        },
+        {
+          "text": "Button",
+          "points": 18
+        },
+        {
+          "text": "Coal",
+          "points": 15
+        },
+        {
+          "text": "Silk Hat",
+          "points": 14
+        },
+        {
+          "text": "Magic",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "prompt": "Name a word that rhymes with Merry.",
+      "answers": [
+        {
+          "text": "Berry",
+          "points": 20
+        },
+        {
+          "text": "Fairy",
+          "points": 19
+        },
+        {
+          "text": "Very",
+          "points": 18
+        },
+        {
+          "text": "Cherry",
+          "points": 17
+        },
+        {
+          "text": "Dairy",
+          "points": 15
+        },
+        {
+          "text": "Hairy",
+          "points": 7
+        },
+        {
+          "text": "Scary",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "prompt": "Name an ingredient found in sugar cookies.",
+      "answers": [
+        {
+          "text": "Flour",
+          "points": 29
+        },
+        {
+          "text": "Sugar",
+          "points": 26
+        },
+        {
+          "text": "Butter",
+          "points": 17
+        },
+        {
+          "text": "Eggs",
+          "points": 13
+        },
+        {
+          "text": "Vanilla",
+          "points": 8
+        },
+        {
+          "text": "Baking Soda",
+          "points": 4
+        },
+        {
+          "text": "Baking Powder",
+          "points": 2
+        },
+        {
+          "text": "Salt",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "prompt": "Name a Christmas plant.",
+      "answers": [
+        {
+          "text": "Poinsettia",
+          "points": 27
+        },
+        {
+          "text": "Holly",
+          "points": 23
+        },
+        {
+          "text": "Mistletoe",
+          "points": 19
+        },
+        {
+          "text": "Christmas Tree",
+          "points": 13
+        },
+        {
+          "text": "Christmas Cactus",
+          "points": 9
+        },
+        {
+          "text": "Amaryllis",
+          "points": 5
+        },
+        {
+          "text": "Ivy",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "prompt": "Name a bird from the Twelve Days of Christmas.",
+      "answers": [
+        {
+          "text": "Partridge",
+          "points": 27
+        },
+        {
+          "text": "Turtle Dove",
+          "points": 25
+        },
+        {
+          "text": "French Hen",
+          "points": 21
+        },
+        {
+          "text": "Calling Bird",
+          "points": 13
+        },
+        {
+          "text": "Goose",
+          "points": 9
+        },
+        {
+          "text": "Swan",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "prompt": "Name something people might start doing on Dec 1st.",
+      "answers": [
+        {
+          "text": "Decorating for Christmas",
+          "points": 21
+        },
+        {
+          "text": "Listening to Christmas Music",
+          "points": 19
+        },
+        {
+          "text": "Christmas Shopping",
+          "points": 17
+        },
+        {
+          "text": "Put Up the Christmas Tree",
+          "points": 15
+        },
+        {
+          "text": "Watching Christmas Movies",
+          "points": 13
+        },
+        {
+          "text": "Baking Christmas Cookies",
+          "points": 9
+        },
+        {
+          "text": "Sending Christmas Cards",
+          "points": 4
+        },
+        {
+          "text": "Advent Calendar",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "prompt": "Name something you might find at the North Pole.",
+      "answers": [
+        {
+          "text": "Santa",
+          "points": 31
+        },
+        {
+          "text": "Elves",
+          "points": 21
+        },
+        {
+          "text": "Toys",
+          "points": 18
+        },
+        {
+          "text": "Reindeer",
+          "points": 14
+        },
+        {
+          "text": "Snow",
+          "points": 8
+        },
+        {
+          "text": "Mrs. Claus",
+          "points": 5
+        },
+        {
+          "text": "Workshop",
+          "points": 2
+        },
+        {
+          "text": "Ice",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "prompt": "Name a word or phrase that begins with 'Snow'.",
+      "answers": [
+        {
+          "text": "Snowflake",
+          "points": 28
+        },
+        {
+          "text": "Snowman",
+          "points": 26
+        },
+        {
+          "text": "Snowball",
+          "points": 16
+        },
+        {
+          "text": "Snow Cone",
+          "points": 11
+        },
+        {
+          "text": "Snow White",
+          "points": 7
+        },
+        {
+          "text": "Snowboard",
+          "points": 5
+        },
+        {
+          "text": "Snowfall",
+          "points": 4
+        },
+        {
+          "text": "Snowstorm",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "prompt": "Name the hardest person to shop for.",
+      "answers": [
+        {
+          "text": "Boss",
+          "points": 32
+        },
+        {
+          "text": "In-Laws",
+          "points": 22
+        },
+        {
+          "text": "Dad",
+          "points": 16
+        },
+        {
+          "text": "Mom",
+          "points": 13
+        },
+        {
+          "text": "Grandparent",
+          "points": 8
+        },
+        {
+          "text": "Spouse",
+          "points": 4
+        },
+        {
+          "text": "Sibling",
+          "points": 3
+        },
+        {
+          "text": "Kids",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "prompt": "Name something you need to wrap a gift.",
+      "answers": [
+        {
+          "text": "Wrapping Paper",
+          "points": 26
+        },
+        {
+          "text": "Tape",
+          "points": 25
+        },
+        {
+          "text": "Scissors",
+          "points": 19
+        },
+        {
+          "text": "Box",
+          "points": 11
+        },
+        {
+          "text": "Ribbon",
+          "points": 8
+        },
+        {
+          "text": "Gift",
+          "points": 6
+        },
+        {
+          "text": "Gift Tag",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "prompt": "Name a Christmas tree topper.",
+      "answers": [
+        {
+          "text": "Star",
+          "points": 38
+        },
+        {
+          "text": "Angel",
+          "points": 32
+        },
+        {
+          "text": "Bow",
+          "points": 18
+        },
+        {
+          "text": "Snowflake",
+          "points": 8
+        },
+        {
+          "text": "Santa Hat",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "prompt": "Name something people do on Christmas morning.",
+      "answers": [
+        {
+          "text": "Open Presents",
+          "points": 35
+        },
+        {
+          "text": "Eat Breakfast",
+          "points": 21
+        },
+        {
+          "text": "Drink Coffee",
+          "points": 15
+        },
+        {
+          "text": "Go to Church",
+          "points": 14
+        },
+        {
+          "text": "Watch Christmas Movies",
+          "points": 7
+        },
+        {
+          "text": "Play With New Toys",
+          "points": 5
+        },
+        {
+          "text": "Sleep",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "prompt": "Name a classic Christmas movie everyone watches every year.",
+      "answers": [
+        {
+          "text": "Elf",
+          "points": 28
+        },
+        {
+          "text": "Home Alone",
+          "points": 24
+        },
+        {
+          "text": "It's a Wonderful Life",
+          "points": 15
+        },
+        {
+          "text": "A Christmas Story",
+          "points": 12
+        },
+        {
+          "text": "National Lampoon's Christmas Vacation",
+          "points": 9
+        },
+        {
+          "text": "How the Grinch Stole Christmas",
+          "points": 6
+        },
+        {
+          "text": "The Polar Express",
+          "points": 4
+        },
+        {
+          "text": "Rudolph the Red-Nosed Reindeer",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "prompt": "Name a food or dish always served at Christmas dinner.",
+      "answers": [
+        {
+          "text": "Ham",
+          "points": 30
+        },
+        {
+          "text": "Turkey",
+          "points": 25
+        },
+        {
+          "text": "Mashed Potatoes",
+          "points": 16
+        },
+        {
+          "text": "Roast Beef / Prime Rib",
+          "points": 11
+        },
+        {
+          "text": "Stuffing",
+          "points": 8
+        },
+        {
+          "text": "Green Bean Casserole",
+          "points": 5
+        },
+        {
+          "text": "Rolls",
+          "points": 3
+        },
+        {
+          "text": "Pie",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "prompt": "Name one of Santa's reindeer (besides Rudolph).",
+      "answers": [
+        {
+          "text": "Dasher",
+          "points": 24
+        },
+        {
+          "text": "Dancer",
+          "points": 20
+        },
+        {
+          "text": "Prancer",
+          "points": 16
+        },
+        {
+          "text": "Vixen",
+          "points": 13
+        },
+        {
+          "text": "Blitzen",
+          "points": 10
+        },
+        {
+          "text": "Cupid",
+          "points": 8
+        },
+        {
+          "text": "Comet",
+          "points": 5
+        },
+        {
+          "text": "Donner",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "prompt": "Name a gift people commonly re-gift at Christmas.",
+      "answers": [
+        {
+          "text": "Candles",
+          "points": 29
+        },
+        {
+          "text": "Fruitcake",
+          "points": 22
+        },
+        {
+          "text": "Gift Cards",
+          "points": 17
+        },
+        {
+          "text": "Wine / Alcohol",
+          "points": 12
+        },
+        {
+          "text": "Socks / Ugly Sweater",
+          "points": 9
+        },
+        {
+          "text": "Coffee Mugs",
+          "points": 6
+        },
+        {
+          "text": "Lotion / Bath Set",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "prompt": "Name a popular Christmas carol or holiday song.",
+      "answers": [
+        {
+          "text": "Jingle Bells",
+          "points": 27
+        },
+        {
+          "text": "Silent Night",
+          "points": 22
+        },
+        {
+          "text": "All I Want for Christmas Is You",
+          "points": 18
+        },
+        {
+          "text": "White Christmas",
+          "points": 12
+        },
+        {
+          "text": "Deck the Halls",
+          "points": 9
+        },
+        {
+          "text": "Rudolph the Red-Nosed Reindeer",
+          "points": 6
+        },
+        {
+          "text": "Frosty the Snowman",
+          "points": 4
+        },
+        {
+          "text": "O Holy Night",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "prompt": "Name something you leave out for Santa on Christmas Eve.",
+      "answers": [
+        {
+          "text": "Cookies",
+          "points": 46
+        },
+        {
+          "text": "Milk",
+          "points": 34
+        },
+        {
+          "text": "Carrots (for Reindeer)",
+          "points": 12
+        },
+        {
+          "text": "A Thank-You Note",
+          "points": 4
+        },
+        {
+          "text": "Hot Chocolate / Eggnog",
+          "points": 2
+        },
+        {
+          "text": "Mince Pie",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "prompt": "Name something people hang on their Christmas tree.",
+      "answers": [
+        {
+          "text": "Ornaments",
+          "points": 38
+        },
+        {
+          "text": "Lights",
+          "points": 26
+        },
+        {
+          "text": "Tinsel / Garland",
+          "points": 14
+        },
+        {
+          "text": "Candy Canes",
+          "points": 10
+        },
+        {
+          "text": "Star / Angel Topper",
+          "points": 7
+        },
+        {
+          "text": "Popcorn String",
+          "points": 3
+        },
+        {
+          "text": "Ribbon / Bows",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "prompt": "Name a drink people enjoy during the Christmas holidays.",
+      "answers": [
+        {
+          "text": "Eggnog",
+          "points": 34
+        },
+        {
+          "text": "Hot Chocolate / Cocoa",
+          "points": 29
+        },
+        {
+          "text": "Apple Cider",
+          "points": 14
+        },
+        {
+          "text": "Mulled Wine",
+          "points": 10
+        },
+        {
+          "text": "Peppermint Mocha",
+          "points": 7
+        },
+        {
+          "text": "Champagne",
+          "points": 4
+        },
+        {
+          "text": "Wassail",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "prompt": "Name something kids ask Santa for at the mall.",
+      "answers": [
+        {
+          "text": "Toys / Action Figures / Dolls",
+          "points": 32
+        },
+        {
+          "text": "Video Games / Console",
+          "points": 24
+        },
+        {
+          "text": "Bicycle / Scooter",
+          "points": 16
+        },
+        {
+          "text": "Puppy / Pet",
+          "points": 13
+        },
+        {
+          "text": "LEGOs",
+          "points": 8
+        },
+        {
+          "text": "Phone / Tablet",
+          "points": 5
+        },
+        {
+          "text": "Pony",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "prompt": "Name a scent that reminds you of Christmas.",
+      "answers": [
+        {
+          "text": "Pine / Christmas Tree",
+          "points": 35
+        },
+        {
+          "text": "Cinnamon",
+          "points": 24
+        },
+        {
+          "text": "Peppermint",
+          "points": 17
+        },
+        {
+          "text": "Gingerbread / Baking Cookies",
+          "points": 12
+        },
+        {
+          "text": "Woodsmoke / Fireplace",
+          "points": 7
+        },
+        {
+          "text": "Cranberry",
+          "points": 3
+        },
+        {
+          "text": "Nutmeg / Clove",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "prompt": "Name a popular stocking stuffer.",
+      "answers": [
+        {
+          "text": "Candy / Chocolate",
+          "points": 33
+        },
+        {
+          "text": "Socks",
+          "points": 22
+        },
+        {
+          "text": "Gift Cards",
+          "points": 16
+        },
+        {
+          "text": "Oranges / Tangerines",
+          "points": 11
+        },
+        {
+          "text": "Small Toys / Card Games",
+          "points": 8
+        },
+        {
+          "text": "Lip Balm / Lotion",
+          "points": 6
+        },
+        {
+          "text": "Toothbrush",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "prompt": "Name something that can go wrong on Christmas Day.",
+      "answers": [
+        {
+          "text": "Burning the Dinner",
+          "points": 28
+        },
+        {
+          "text": "Forgetting Batteries",
+          "points": 22
+        },
+        {
+          "text": "Family Argument",
+          "points": 17
+        },
+        {
+          "text": "Flight Delay / Bad Weather",
+          "points": 13
+        },
+        {
+          "text": "Tree Falls Over",
+          "points": 9
+        },
+        {
+          "text": "Wrong Gift Size / Duplicate",
+          "points": 6
+        },
+        {
+          "text": "Power Outage",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "prompt": "Name something you see on an Ugly Christmas Sweater.",
+      "answers": [
+        {
+          "text": "Reindeer",
+          "points": 29
+        },
+        {
+          "text": "Santa Claus",
+          "points": 24
+        },
+        {
+          "text": "Christmas Tree",
+          "points": 18
+        },
+        {
+          "text": "Snowman",
+          "points": 12
+        },
+        {
+          "text": "Bells / Lights",
+          "points": 9
+        },
+        {
+          "text": "Elves",
+          "points": 5
+        },
+        {
+          "text": "Snowflakes",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "prompt": "Name a place people travel to for Christmas vacation.",
+      "answers": [
+        {
+          "text": "Grandma's / Family's House",
+          "points": 31
+        },
+        {
+          "text": "New York City",
+          "points": 23
+        },
+        {
+          "text": "Ski Resort / Mountains",
+          "points": 17
+        },
+        {
+          "text": "Beach / Hawaii / Florida",
+          "points": 14
+        },
+        {
+          "text": "Disney World",
+          "points": 9
+        },
+        {
+          "text": "Europe / Germany",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "q30",
+      "prompt": "Name something Santa wears.",
+      "answers": [
+        {
+          "text": "Red Hat",
+          "points": 31
+        },
+        {
+          "text": "Red Suit / Coat",
+          "points": 27
+        },
+        {
+          "text": "Black Boots",
+          "points": 18
+        },
+        {
+          "text": "Black Belt",
+          "points": 14
+        },
+        {
+          "text": "White Gloves",
+          "points": 6
+        },
+        {
+          "text": "Glasses",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "q31",
+      "prompt": "Name a winter activity people do when it snows.",
+      "answers": [
+        {
+          "text": "Build a Snowman",
+          "points": 32
+        },
+        {
+          "text": "Sledding",
+          "points": 24
+        },
+        {
+          "text": "Snowball Fight",
+          "points": 18
+        },
+        {
+          "text": "Skiing / Snowboarding",
+          "points": 14
+        },
+        {
+          "text": "Make Snow Angels",
+          "points": 7
+        },
+        {
+          "text": "Ice Skating",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "q32",
+      "prompt": "Name something you hear on Christmas Eve.",
+      "answers": [
+        {
+          "text": "Christmas Music / Carolers",
+          "points": 30
+        },
+        {
+          "text": "Sleigh Bells",
+          "points": 25
+        },
+        {
+          "text": "Ho Ho Ho",
+          "points": 19
+        },
+        {
+          "text": "Church Bells",
+          "points": 12
+        },
+        {
+          "text": "Reindeer on the Roof",
+          "points": 8
+        },
+        {
+          "text": "Kids Sneaking Downstairs",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "q33",
+      "prompt": "Name something people do the day after Christmas (Dec 26th).",
+      "answers": [
+        {
+          "text": "Return / Exchange Gifts",
+          "points": 34
+        },
+        {
+          "text": "Eat Leftovers",
+          "points": 26
+        },
+        {
+          "text": "Shop After-Christmas Sales",
+          "points": 18
+        },
+        {
+          "text": "Sleep / Relax",
+          "points": 12
+        },
+        {
+          "text": "Clean Up Wrapping Paper",
+          "points": 6
+        },
+        {
+          "text": "Take Down Decorations",
+          "points": 4
+        }
+      ]
+    }
+  ]
+}
