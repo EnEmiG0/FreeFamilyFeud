@@ -16,8 +16,9 @@ A browser-based Christmas Family Feud game featuring a 6-team, 11-match double-e
 - **Finish Match** compares match points, records the winner, and resets the round controls.
 - Teams receive loss counts in the bracket and are marked eliminated after two losses.
 - Match winners are selected only by **Finish Match**; the bracket no longer has manual winner buttons.
-- The starting page supports 2, 4, or 6 teams for a game.
-- 2-team tournaments use 9 shuffled questions, 4-team tournaments use 18, and 6-team tournaments use 33.
+- The starting page supports 2, 4, or 6 teams.
+- 2-team games use 9 shuffled questions and up to 3 matches; 4-team games use 21 questions and up to 7 matches; 6-team games use 33 questions and up to 11 matches.
+- Grand Finals reset matches are available only when the undefeated finalist loses the championship match.
 - Question packs are listed through `data/question-packs.json`; new packs can be added as JSON files in `data/`.
 
 ## Run locally

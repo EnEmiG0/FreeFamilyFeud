@@ -1269,7 +1269,7 @@
             <span>🎅 Team Names</span>
           </div>
           <p id="startTeamHint" style="font-size:0.82rem;color:var(--text-muted);">
-            33 questions • 11 matches
+            33 questions • up to 11 matches
           </p>
           <div id="startTeamsEditor" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
@@ -1349,7 +1349,7 @@
         <div class="footer-cluster">
           <button class="btn-control" onclick="revealAllTiles()">Reveal All</button>
           <button class="btn-control" onclick="resetCurrentRound()">Reset Round</button>
-              <button class="btn-header active" onclick="finishCurrentMatch()">🏁 Finish Match</button>
+          <button class="btn-header active" id="finishMatchBtn" onclick="finishCurrentMatch()">🏁 Finish Match</button>
         </div>
       </footer>
     </main>
@@ -1556,7 +1556,7 @@
     const SYNC_STORAGE_KEY = "xmas_feud_live_sync_payload_v4";
     const IS_TV_WINDOW = new URLSearchParams(window.location.search).get("tv") === "1";
 
-    let BRACKET_BLUEPRINT = [
+    const SIX_TEAM_BRACKET = [
       { id: "m1", round: "Winners Round 1", stage: "winners", title: "Match 1", qStart: 0, srcA: { type: "team", teamIdx: 0 }, srcB: { type: "team", teamIdx: 1 } },
       { id: "m2", round: "Winners Round 1", stage: "winners", title: "Match 2", qStart: 3, srcA: { type: "team", teamIdx: 2 }, srcB: { type: "team", teamIdx: 3 } },
       { id: "m3", round: "Winners Semifinals", stage: "winners", title: "Match 3 (Bye: Team 5)", qStart: 6, srcA: { type: "winner", matchId: "m1" }, srcB: { type: "team", teamIdx: 4 } },
@@ -1567,8 +1567,9 @@
       { id: "m8", round: "Losers Quarterfinal", stage: "losers", title: "Match 8 (Elimination)", qStart: 21, srcA: { type: "winner", matchId: "m5" }, srcB: { type: "winner", matchId: "m6" } },
       { id: "m9", round: "Losers Semifinal", stage: "losers", title: "Match 9 (Elimination)", qStart: 24, srcA: { type: "loser", matchId: "m7" }, srcB: { type: "winner", matchId: "m8" } },
       { id: "m10", round: "Grand Finals", stage: "finals", title: "Match 10 (Championship)", qStart: 27, srcA: { type: "winner", matchId: "m7" }, srcB: { type: "winner", matchId: "m9" } },
-      { id: "m11", round: "Grand Finals Reset", stage: "finals", title: "Match 11 (If Necessary)", qStart: 30, srcA: { type: "winner", matchId: "m10" }, srcB: { type: "loser", matchId: "m10" } }
+      { id: "m11", round: "Grand Finals Reset", stage: "finals", title: "Match 11 (If Necessary)", qStart: 30, srcA: { type: "winner", matchId: "m10" }, srcB: { type: "loser", matchId: "m10" }, resetFor: { finalMatchId: "m10", undefeatedMatchId: "m7" } }
     ];
+    let BRACKET_BLUEPRINT = SIX_TEAM_BRACKET;
 
     const DEFAULT_DATA = {
       started: false,
@@ -1657,7 +1658,7 @@
         return [
           { id: "m1", round: "Championship", stage: "winners", title: "Match 1", qStart: 0, srcA: { type: "team", teamIdx: 0 }, srcB: { type: "team", teamIdx: 1 } },
           { id: "m2", round: "Championship Rematch", stage: "losers", title: "Match 2", qStart: 3, srcA: { type: "loser", matchId: "m1" }, srcB: { type: "winner", matchId: "m1" } },
-          { id: "m3", round: "Grand Finals Reset", stage: "finals", title: "Match 3 (If Necessary)", qStart: 6, srcA: { type: "winner", matchId: "m2" }, srcB: { type: "loser", matchId: "m2" } }
+          { id: "m3", round: "Grand Finals Reset", stage: "finals", title: "Match 3 (If Necessary)", qStart: 6, srcA: { type: "winner", matchId: "m2" }, srcB: { type: "loser", matchId: "m2" }, resetFor: { finalMatchId: "m2", undefeatedMatchId: "m1" } }
         ];
       }
       if (teamCount === 4) {
@@ -1667,7 +1668,8 @@
           { id: "m3", round: "Winners Final", stage: "winners", title: "Match 3", qStart: 6, srcA: { type: "winner", matchId: "m1" }, srcB: { type: "winner", matchId: "m2" } },
           { id: "m4", round: "Losers Round 1", stage: "losers", title: "Match 4 (Elimination)", qStart: 9, srcA: { type: "loser", matchId: "m1" }, srcB: { type: "loser", matchId: "m2" } },
           { id: "m5", round: "Losers Final", stage: "losers", title: "Match 5 (Elimination)", qStart: 12, srcA: { type: "loser", matchId: "m3" }, srcB: { type: "winner", matchId: "m4" } },
-          { id: "m6", round: "Grand Finals", stage: "finals", title: "Match 6", qStart: 15, srcA: { type: "winner", matchId: "m3" }, srcB: { type: "winner", matchId: "m5" } }
+          { id: "m6", round: "Grand Finals", stage: "finals", title: "Match 6", qStart: 15, srcA: { type: "winner", matchId: "m3" }, srcB: { type: "winner", matchId: "m5" } },
+          { id: "m7", round: "Grand Finals Reset", stage: "finals", title: "Match 7 (If Necessary)", qStart: 18, srcA: { type: "winner", matchId: "m6" }, srcB: { type: "loser", matchId: "m6" }, resetFor: { finalMatchId: "m6", undefeatedMatchId: "m3" } }
         ];
       }
       return null;
@@ -2021,8 +2023,20 @@
     function loadBracketMatch(matchId) {
       const bp = BRACKET_BLUEPRINT.find((m) => m.id === matchId);
       if (!bp) return;
+      if (state.bracketWinners[matchId]) {
+        showToast(`${bp.title} is already complete.`);
+        return;
+      }
       const slotA = resolveSourceTeam(bp.srcA);
       const slotB = resolveSourceTeam(bp.srcB);
+      if (!slotA.team || !slotB.team) {
+        showToast("Both teams must be determined before loading this match.");
+        return;
+      }
+      if (!isResetMatchRequired(bp)) {
+        showToast("The grand finals reset is not required.");
+        return;
+      }
       if (slotA.team && getTeamLossCount(slotA.team.id) >= 2) {
         showToast(`${slotA.team.name} has already been eliminated.`);
         return;
@@ -2032,9 +2046,11 @@
         return;
       }
       state.activeMatchId = matchId;
-      state.matchStartScores[matchId] = Object.fromEntries(
-        state.teams.map((team) => [team.id, team.score])
-      );
+      if (!state.matchStartScores[matchId]) {
+        state.matchStartScores[matchId] = Object.fromEntries(
+          state.teams.map((team) => [team.id, team.score])
+        );
+      }
       state.teams.forEach((t) => {
         t.competing = (slotA.team && t.id === slotA.team.id) || (slotB.team && t.id === slotB.team.id);
       });
@@ -2046,6 +2062,13 @@
       saveState();
       switchView("board");
       showToast(`🎄 Loaded ${bp.title}: ${slotA.label} vs. ${slotB.label} (Q${bp.qStart + 1}–Q${bp.qStart + 3})`);
+    }
+
+    function isResetMatchRequired(match) {
+      if (!match.resetFor) return true;
+      const finalWinnerId = state.bracketWinners[match.resetFor.finalMatchId];
+      const undefeatedWinnerId = state.bracketWinners[match.resetFor.undefeatedMatchId];
+      return Boolean(finalWinnerId && undefeatedWinnerId && finalWinnerId !== undefeatedWinnerId);
     }
 
     function getTeamLossCount(teamId) {
@@ -2075,6 +2098,14 @@
       const matchId = state.activeMatchId;
       const match = BRACKET_BLUEPRINT.find((candidate) => candidate.id === matchId);
       if (!match) return;
+      if (state.bracketWinners[matchId]) {
+        showToast(`${match.title} is already complete.`);
+        return;
+      }
+      if (!isResetMatchRequired(match)) {
+        showToast("The grand finals reset is not required.");
+        return;
+      }
       const slotA = resolveSourceTeam(match.srcA);
       const slotB = resolveSourceTeam(match.srcB);
       if (!slotA.team || !slotB.team) {
@@ -2138,6 +2169,8 @@
           const winnerId = state.bracketWinners[m.id];
           const isCurrent = state.activeMatchId === m.id;
           const bothReady = Boolean(slotA.team && slotB.team);
+          const resetRequired = isResetMatchRequired(m);
+          const canLoad = bothReady && !winnerId && resetRequired;
           const lossesA = slotA.team ? getTeamLossCount(slotA.team.id) : 0;
           const lossesB = slotB.team ? getTeamLossCount(slotB.team.id) : 0;
           const card = document.createElement("div");
@@ -2168,10 +2201,12 @@
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;">
               <span style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(m.round)}</span>
               <div style="display:flex;gap:6px;">
-                ${isCurrent && bothReady && !winnerId ? `<button class="btn-header active" style="padding:4px 8px;font-size:0.76rem;" onclick="finishCurrentMatch()">🏁 Finish</button>` : ""}
-                <button class="btn-header ${isCurrent ? "active" : ""}" style="padding:4px 10px;font-size:0.76rem;" onclick="loadBracketMatch('${m.id}')">
-                  ▶ Load Match
-                </button>
+                ${isCurrent && canLoad ? `<button class="btn-header active" style="padding:4px 8px;font-size:0.76rem;" onclick="finishCurrentMatch()">🏁 Finish</button>` : ""}
+                ${winnerId
+                  ? '<span class="eliminated-tag" style="background:#14532d;color:#dcfce7;border-color:#4ade80;">Complete</span>'
+                  : canLoad
+                    ? `<button class="btn-header ${isCurrent ? "active" : ""}" style="padding:4px 10px;font-size:0.76rem;" onclick="loadBracketMatch('${m.id}')">▶ Load Match</button>`
+                    : `<span style="font-size:0.7rem;color:var(--text-muted);">${m.resetFor && state.bracketWinners[m.resetFor.finalMatchId] ? "Reset not required" : "Awaiting teams"}</span>`}
               </div>
             </div>
           `;
@@ -2184,7 +2219,7 @@
     function confirmResetBracket() {
       openConfirmModal(
         "Reset Double Elimination Bracket?",
-        "This clears all recorded match winners while keeping your team names, scores, and 33 questions intact.",
+        "This clears all recorded match winners while keeping your team names, scores, and current questions intact.",
         () => {
           state.bracketWinners = {};
           state.matchStartScores = {};
@@ -2216,7 +2251,7 @@
       const navBracket = document.getElementById("navBracketBtn");
       const bracketTitle = document.getElementById("bracketTitle");
       const modeBadge = document.getElementById("modeBadge");
-      if (navBracket) navBracket.textContent = `🏆 Bracket (${matchCount} Matches)`;
+      if (navBracket) navBracket.textContent = `🏆 Bracket (Up to ${matchCount} Matches)`;
       if (bracketTitle) bracketTitle.textContent =
         `🏆 ${teamCount}-Team Double Elimination Bracket (3 Questions / Match)`;
       if (modeBadge) modeBadge.textContent = `${teamCount}-Team Double Elimination`;
@@ -2232,7 +2267,7 @@
       if (setupQuestionsTitle) setupQuestionsTitle.textContent =
         `📋 Survey Questions & Answer Keys (${state.questions.length} Total)`;
       if (setupQuestionsHint) setupQuestionsHint.textContent =
-        `${state.questions.length} questions are assigned 3 questions to each of ${matchCount} matches.`;
+        `${state.questions.length} questions are assigned 3 questions to each of up to ${matchCount} matches.`;
     }
 
     function renderTeamsBar() {
@@ -2267,6 +2302,18 @@
       renderTeamsBar();
       renderTimer();
       updateMatchCountLabels();
+      const activeMatch = BRACKET_BLUEPRINT.find((match) => match.id === state.activeMatchId);
+      const finishMatchButton = document.getElementById("finishMatchBtn");
+      if (finishMatchButton) {
+        const alreadyFinished = Boolean(state.bracketWinners[state.activeMatchId]);
+        const resetNotNeeded = activeMatch && !isResetMatchRequired(activeMatch);
+        finishMatchButton.disabled = alreadyFinished || resetNotNeeded;
+        finishMatchButton.textContent = alreadyFinished
+          ? "✅ Match Finished"
+          : resetNotNeeded
+            ? "🏁 Reset Not Needed"
+            : "🏁 Finish Match";
+      }
       const modeBadge = document.getElementById("modeBadge");
       if (modeBadge && !IS_TV_WINDOW) {
         modeBadge.textContent = `${state.teamCount || 6}-Team Double Elimination`;
@@ -2526,10 +2573,10 @@
       document.querySelectorAll("[data-team-count]").forEach((button) => {
         button.classList.toggle("active", Number(button.dataset.teamCount) === teamCount);
       });
-      const questionCounts = { 2: 9, 4: 18, 6: 33 };
-      const matchCounts = { 2: 3, 4: 6, 6: 11 };
+      const questionCounts = { 2: 9, 4: 21, 6: 33 };
+      const matchCounts = { 2: 3, 4: 7, 6: 11 };
       document.getElementById("startTeamHint").textContent =
-        `${questionCounts[teamCount]} shuffled questions • ${matchCounts[teamCount]} matches`;
+        `${questionCounts[teamCount]} shuffled questions • up to ${matchCounts[teamCount]} matches`;
 
       const editor = document.getElementById("startTeamsEditor");
       editor.innerHTML = "";
@@ -2559,20 +2606,7 @@
       state.teamCount = teamCount;
       state.started = false;
       const customBracket = buildBracketBlueprint(teamCount);
-      if (customBracket) BRACKET_BLUEPRINT = customBracket;
-      else BRACKET_BLUEPRINT = [
-        { id: "m1", round: "Winners Round 1", stage: "winners", title: "Match 1", qStart: 0, srcA: { type: "team", teamIdx: 0 }, srcB: { type: "team", teamIdx: 1 } },
-        { id: "m2", round: "Winners Round 1", stage: "winners", title: "Match 2", qStart: 3, srcA: { type: "team", teamIdx: 2 }, srcB: { type: "team", teamIdx: 3 } },
-        { id: "m3", round: "Winners Semifinals", stage: "winners", title: "Match 3 (Bye: Team 5)", qStart: 6, srcA: { type: "winner", matchId: "m1" }, srcB: { type: "team", teamIdx: 4 } },
-        { id: "m4", round: "Winners Semifinals", stage: "winners", title: "Match 4 (Bye: Team 6)", qStart: 9, srcA: { type: "winner", matchId: "m2" }, srcB: { type: "team", teamIdx: 5 } },
-        { id: "m5", round: "Losers Round 1", stage: "losers", title: "Match 5 (Elimination)", qStart: 12, srcA: { type: "loser", matchId: "m1" }, srcB: { type: "loser", matchId: "m4" } },
-        { id: "m6", round: "Losers Round 1", stage: "losers", title: "Match 6 (Elimination)", qStart: 15, srcA: { type: "loser", matchId: "m2" }, srcB: { type: "loser", matchId: "m3" } },
-        { id: "m7", round: "Winners Final", stage: "winners", title: "Match 7 (Winners Final)", qStart: 18, srcA: { type: "winner", matchId: "m3" }, srcB: { type: "winner", matchId: "m4" } },
-        { id: "m8", round: "Losers Quarterfinal", stage: "losers", title: "Match 8 (Elimination)", qStart: 21, srcA: { type: "winner", matchId: "m5" }, srcB: { type: "winner", matchId: "m6" } },
-        { id: "m9", round: "Losers Semifinal", stage: "losers", title: "Match 9 (Elimination)", qStart: 24, srcA: { type: "loser", matchId: "m7" }, srcB: { type: "winner", matchId: "m8" } },
-        { id: "m10", round: "Grand Finals", stage: "finals", title: "Match 10 (Championship)", qStart: 27, srcA: { type: "winner", matchId: "m7" }, srcB: { type: "winner", matchId: "m9" } },
-        { id: "m11", round: "Grand Finals Reset", stage: "finals", title: "Match 11 (If Necessary)", qStart: 30, srcA: { type: "winner", matchId: "m10" }, srcB: { type: "loser", matchId: "m10" } }
-      ];
+      BRACKET_BLUEPRINT = customBracket || SIX_TEAM_BRACKET;
       renderStartView();
     }
 
@@ -2614,7 +2648,7 @@
 
     async function startTournament() {
       const teamCount = state.teamCount || 6;
-      const questionCounts = { 2: 9, 4: 18, 6: 33 };
+      const questionCounts = { 2: 9, 4: 21, 6: 33 };
       const questions = await loadSelectedQuestionPack();
       const selectedQuestions = shuffleQuestions(questions).slice(0, questionCounts[teamCount]);
       if (selectedQuestions.length < questionCounts[teamCount]) {
@@ -2642,19 +2676,7 @@
       state.started = true;
 
       const customBracket = buildBracketBlueprint(teamCount);
-      BRACKET_BLUEPRINT = customBracket || [
-        { id: "m1", round: "Winners Round 1", stage: "winners", title: "Match 1", qStart: 0, srcA: { type: "team", teamIdx: 0 }, srcB: { type: "team", teamIdx: 1 } },
-        { id: "m2", round: "Winners Round 1", stage: "winners", title: "Match 2", qStart: 3, srcA: { type: "team", teamIdx: 2 }, srcB: { type: "team", teamIdx: 3 } },
-        { id: "m3", round: "Winners Semifinals", stage: "winners", title: "Match 3 (Bye: Team 5)", qStart: 6, srcA: { type: "winner", matchId: "m1" }, srcB: { type: "team", teamIdx: 4 } },
-        { id: "m4", round: "Winners Semifinals", stage: "winners", title: "Match 4 (Bye: Team 6)", qStart: 9, srcA: { type: "winner", matchId: "m2" }, srcB: { type: "team", teamIdx: 5 } },
-        { id: "m5", round: "Losers Round 1", stage: "losers", title: "Match 5 (Elimination)", qStart: 12, srcA: { type: "loser", matchId: "m1" }, srcB: { type: "loser", matchId: "m4" } },
-        { id: "m6", round: "Losers Round 1", stage: "losers", title: "Match 6 (Elimination)", qStart: 15, srcA: { type: "loser", matchId: "m2" }, srcB: { type: "loser", matchId: "m3" } },
-        { id: "m7", round: "Winners Final", stage: "winners", title: "Match 7 (Winners Final)", qStart: 18, srcA: { type: "winner", matchId: "m3" }, srcB: { type: "winner", matchId: "m4" } },
-        { id: "m8", round: "Losers Quarterfinal", stage: "losers", title: "Match 8 (Elimination)", qStart: 21, srcA: { type: "winner", matchId: "m5" }, srcB: { type: "winner", matchId: "m6" } },
-        { id: "m9", round: "Losers Semifinal", stage: "losers", title: "Match 9 (Elimination)", qStart: 24, srcA: { type: "loser", matchId: "m7" }, srcB: { type: "winner", matchId: "m8" } },
-        { id: "m10", round: "Grand Finals", stage: "finals", title: "Match 10 (Championship)", qStart: 27, srcA: { type: "winner", matchId: "m7" }, srcB: { type: "winner", matchId: "m9" } },
-        { id: "m11", round: "Grand Finals Reset", stage: "finals", title: "Match 11 (If Necessary)", qStart: 30, srcA: { type: "winner", matchId: "m10" }, srcB: { type: "loser", matchId: "m10" } }
-      ];
+      BRACKET_BLUEPRINT = customBracket || SIX_TEAM_BRACKET;
       currentQuestionIdx = 0;
       revealedIndices.clear();
       strikesCount = 0;
@@ -2877,6 +2899,7 @@
         "This will replace your current teams, bracket progress, and custom questions with the full 33-question Double Elimination Christmas pack.",
         () => {
           state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+          BRACKET_BLUEPRINT = SIX_TEAM_BRACKET;
           currentQuestionIdx = 0;
           revealedIndices.clear();
           strikesCount = 0;
@@ -2952,7 +2975,7 @@
       if (!IS_TV_WINDOW && !state.started) {
         switchView("start");
       } else {
-        renderBoard();
+        switchView("board");
       }
     };
   </script>
