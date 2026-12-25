@@ -11,7 +11,7 @@ A browser-based Christmas Family Feud game featuring a 6-team, 11-match double-e
 - Team names and banner colors can be customized in Setup.
 - Survey questions and answer keys can be added, edited, or removed in Setup.
 - Game data can be exported as JSON or restored from an imported backup.
-- Includes a live scoreboard, round bank, multiplier, strikes, 60-second shot clock, reveal controls, tournament bracket, TV audience window, and synchronized shame clip.
+- Includes a live scoreboard, round bank, multiplier, strikes, 60-second shot clock, reveal controls, tournament bracket, TV audience window, and synchronized shame clip. The TV window shows a waiting message until the host opens the Live Board tab, then mirrors the board.
 - Each match tracks team points earned since that match was loaded.
 - **Finish Match** compares match points, records the winner, and resets the round controls.
 - Teams receive loss counts in the bracket and are marked eliminated after two losses.

@@ -1203,6 +1203,20 @@
     body.tv-audience-mode .host-only {
       display: none !important;
     }
+    body.tv-audience-mode #startView {
+      display: none !important;
+    }
+    .tv-waiting-view {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .tv-waiting-message {
+      color: var(--gold-bright);
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 800;
+    }
     body.tv-audience-mode .tile-flipper {
       cursor: default;
     }
@@ -1274,6 +1288,10 @@
           <div id="startTeamsEditor" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
       </div>
+    </section>
+
+    <section class="sub-view hidden tv-waiting-view" id="tvWaitingView">
+      <p class="tv-waiting-message">Your game will begin shortly.</p>
     </section>
 
     <!-- ======================================================================
@@ -1555,6 +1573,7 @@
     const STORAGE_KEY = "xmas_feud_holiday_6team_v4";
     const SYNC_STORAGE_KEY = "xmas_feud_live_sync_payload_v4";
     const IS_TV_WINDOW = new URLSearchParams(window.location.search).get("tv") === "1";
+    let activeView = "start";
 
     const SIX_TEAM_BRACKET = [
       { id: "m1", round: "Winners Round 1", stage: "winners", title: "Match 1", qStart: 0, srcA: { type: "team", teamIdx: 0 }, srcB: { type: "team", teamIdx: 1 } },
@@ -1924,7 +1943,10 @@
         timerSecondsLeft = msg.timerSecondsLeft;
         timerRunning = Boolean(msg.timerRunning);
       }
-      renderBoard();
+      if (IS_TV_WINDOW) {
+        activeView = msg.activeView || (state.started ? "board" : "start");
+        switchView(activeView === "board" ? "board" : "waiting");
+      } else renderBoard();
       renderTimer();
 
       if (msg.eventId && msg.eventId !== lastHandledEventId) {
@@ -1948,6 +1970,7 @@
       const payload = {
         type: "STATE_SYNC",
         state,
+        activeView,
         currentQuestionIdx,
         revealedIndices: Array.from(revealedIndices),
         strikesCount,
@@ -2254,7 +2277,7 @@
       if (navBracket) navBracket.textContent = `🏆 Bracket (Up to ${matchCount} Matches)`;
       if (bracketTitle) bracketTitle.textContent =
         `🏆 ${teamCount}-Team Double Elimination Bracket (3 Questions / Match)`;
-      if (modeBadge) modeBadge.textContent = `${teamCount}-Team Double Elimination`;
+      if (modeBadge && !IS_TV_WINDOW) modeBadge.textContent = `${teamCount}-Team Double Elimination`;
       if (!IS_TV_WINDOW) document.title =
         `Christmas Family Feud — ${teamCount}-Team Double Elimination Edition`;
       const setupTeamsTitle = document.getElementById("setupTeamsTitle");
@@ -2537,6 +2560,7 @@
       const bracketView = document.getElementById("bracketView");
       const setupView = document.getElementById("setupView");
       const startView = document.getElementById("startView");
+      const tvWaitingView = document.getElementById("tvWaitingView");
       const navBoard = document.getElementById("navBoardBtn");
       const navBracket = document.getElementById("navBracketBtn");
       const navSetup = document.getElementById("navSetupBtn");
@@ -2545,9 +2569,12 @@
       bracketView.classList.add("hidden");
       setupView.classList.add("hidden");
       startView.classList.add("hidden");
+      tvWaitingView.classList.add("hidden");
       navBoard.classList.remove("active");
       navBracket.classList.remove("active");
       navSetup.classList.remove("active");
+
+      if (!IS_TV_WINDOW) activeView = viewName;
 
       if (viewName === "start") {
         startView.classList.remove("hidden");
@@ -2560,11 +2587,15 @@
         bracketView.classList.remove("hidden");
         navBracket.classList.add("active");
         renderBracketView();
+      } else if (viewName === "waiting") {
+        tvWaitingView.classList.remove("hidden");
       } else {
         boardView.classList.remove("hidden");
         navBoard.classList.add("active");
         renderBoard();
       }
+
+      if (!IS_TV_WINDOW) broadcastSync();
     }
 
     function renderStartView() {
@@ -2972,7 +3003,9 @@
         })
         .catch(() => {});
 
-      if (!IS_TV_WINDOW && !state.started) {
+      if (IS_TV_WINDOW) {
+        switchView(activeView === "board" ? "board" : "waiting");
+      } else if (!state.started) {
         switchView("start");
       } else {
         switchView("board");
