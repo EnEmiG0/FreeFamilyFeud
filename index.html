@@ -2035,6 +2035,21 @@
       return { team: loseTeam, label: loseTeam.name };
     }
 
+    function getActiveMatchTeamIds() {
+      const match = BRACKET_BLUEPRINT.find((candidate) => candidate.id === state.activeMatchId);
+      if (!match) return new Set();
+      const teamIds = new Set();
+      [match.srcA, match.srcB].forEach((source) => {
+        const { team } = resolveSourceTeam(source);
+        if (team) teamIds.add(team.id);
+      });
+      return teamIds;
+    }
+
+    function canAwardPointsToTeam(teamId) {
+      return !state.started || getActiveMatchTeamIds().has(teamId);
+    }
+
     function getMatchInfoForQuestion(qIdx) {
       const matchIdx = Math.floor(qIdx / 3);
       const bp = BRACKET_BLUEPRINT[matchIdx];
@@ -2295,9 +2310,14 @@
 
     function renderTeamsBar() {
       const grid = document.getElementById("teamsGrid");
+      const activeMatchTeamIds = getActiveMatchTeamIds();
       grid.innerHTML = "";
       state.teams.slice(0, state.teamCount || 6).forEach((team) => {
         const eliminated = getTeamLossCount(team.id) >= 2;
+        const canReceivePoints = !state.started || activeMatchTeamIds.has(team.id);
+        const awardButtonTitle = canReceivePoints
+          ? `Award Round Bank to ${escapeHtml(team.name)}`
+          : "Only teams in the active match can receive points";
         const card = document.createElement("div");
         card.className = `team-card ${team.competing && !eliminated ? "competing" : ""}`;
         card.innerHTML = `
@@ -2311,10 +2331,10 @@
           <div class="team-score-num">${team.score}</div>
           <div class="team-btn-strip host-only">
             <button class="btn-mini-adj" onclick="adjustTeamScore('${team.id}', -10)" title="Subtract 10 pts">-10</button>
-            <button class="btn-award-bank" onclick="awardBankToTeam('${team.id}')" title="Award Round Bank to ${escapeHtml(team.name)}">
+            <button class="btn-award-bank" onclick="awardBankToTeam('${team.id}')" title="${awardButtonTitle}" ${canReceivePoints ? "" : "disabled"}>
               Award Bank
             </button>
-            <button class="btn-mini-adj" onclick="adjustTeamScore('${team.id}', 10)" title="Add 10 pts">+10</button>
+            <button class="btn-mini-adj" onclick="adjustTeamScore('${team.id}', 10)" title="Add 10 pts" ${canReceivePoints ? "" : "disabled"}>+10</button>
           </div>
         `;
         grid.appendChild(card);
@@ -2437,8 +2457,10 @@
 
     function triggerShameClip() {
       if (IS_TV_WINDOW) return;
+      strikesCount = strikesCount >= 3 ? 1 : strikesCount + 1;
       playShameClip();
-      showStrikeOverlay(Math.max(strikesCount, 1));
+      renderBoard();
+      showStrikeOverlay(strikesCount);
       showToast("🤦 Shame clip played!");
       broadcastSync("SHAME");
     }
@@ -2477,6 +2499,10 @@
 
     function adjustTeamScore(teamId, delta) {
       const team = state.teams.find((t) => t.id === teamId);
+      if (delta > 0 && !canAwardPointsToTeam(teamId)) {
+        showToast("Only teams in the active match can receive points.");
+        return;
+      }
       if (team) {
         team.score = Math.max(0, team.score + delta);
         saveState();
@@ -2488,6 +2514,10 @@
       const bank = getRoundBank();
       const team = state.teams.find((t) => t.id === teamId);
       if (!team) return;
+      if (!canAwardPointsToTeam(teamId)) {
+        showToast("Only teams in the active match can receive points.");
+        return;
+      }
       if (bank === 0) {
         showToast("Flip at least one answer tile first to build the Round Bank!");
         return;
